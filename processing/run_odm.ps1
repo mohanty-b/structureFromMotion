@@ -4,7 +4,7 @@
 # description: script to tun the ODM via docker
 
 # define the project name
-$Project = "9100_1991_Geonex_set_4"
+$Project = "6946_OS69_341"
 
 
 Write-Host "Starting ODM processing for project: $Project"
@@ -44,7 +44,7 @@ $TimeStamp = Get-Date -Format 'yyyyMMdd_HHmmss'
 $LogFile = "D:/OpenDroneMap/$Project/${Project}_${RunName}_log_$TimeStamp.log"
 
 #  define the variables
-$matcher_type = "flann" # flann or bruteforce (better than FLANN but takes way more time)
+$matcher_type = "bruteforce" # flann or bruteforce (better than FLANN but takes way more time)
 $feature_type = "sift" # dspsift or sift
 $feature_quality = "ultra" # ultra | high | medium | low | lowest
 $min_num_features = 90000
@@ -85,8 +85,8 @@ docker run -ti --rm `
 --gpus all `
 opendronemap/odm:gpu `
 --project-path /dataset $RunName `
---gcp ${gcp_file_path} `
 --geo ${geo_file_path} `
+--gcp ${gcp_file_path} `
 --matcher-type $matcher_type `
 --feature-type $feature_type `
 --feature-quality $feature_quality `
@@ -98,6 +98,9 @@ opendronemap/odm:gpu `
 --use-3dmesh `
 2>&1 | Tee-Object -FilePath $LogFile -Append
 
+# --rerun-from odm_meshing `
+# --no-gpu `
+# --skip-3dmodel `
 # --dem-gapfill-steps $dem_gapfill_steps `
 # --dsm `
 # --dtm `
@@ -109,9 +112,7 @@ $End = Get-Date
 $Duration = $End - $Start
 
 "Processing time: $($Duration.ToString())" | Tee-Object -FilePath $LogFile -Append
-
 Write-Host "Log saved to: $LogFile"
-
 
 # ------------------------------------ write QA file for the project
 
@@ -167,7 +168,6 @@ if (-Not (Test-Path $gcp_json_path))
 
 Write-Host "QA file saved to: $qa_file_path"
 
-
 # ------------------------------------ copy the required outputs to another folder for further processing
 
 
@@ -176,7 +176,6 @@ $orthophoto_file_in_path = "$RunFolder/odm_orthophoto/odm_orthophoto.tif"
 
 $laz_file_out_path = "$output_copy_folder/${Project}_${RunName}_odm_georeferenced_model.laz"
 $orthophoto_file_out_path = "$output_copy_folder/${Project}_${RunName}_odm_orthophoto.tif"
-
 
 #  chcek if the files exist before copying
 if (Test-Path $laz_file_in_path)

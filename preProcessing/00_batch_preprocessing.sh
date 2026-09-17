@@ -5,7 +5,7 @@ remove_broder_script_name=""
 hist_eq_script_name="enhance_input_image.py"
 add_padding_script_name="add_padding_to_image.py"
 
-dir_txt="D:/datasets/image_preprocessing/01_remove_border/penarth_head_to_cold_knap/penarth_head_to_cold_knap_1.txt"
+dir_txt="D:/datasets/image_preprocessing/01_remove_border/penarth_head_to_cold_knap/penarth_head_to_cold_knap_2.txt"
 
 original_data_prt_dir="D:/datasets/image_preprocessing/01_remove_border/penarth_head_to_cold_knap/"
 remove_border_prt_dir="D:/datasets/image_preprocessing/01_remove_border/penarth_head_to_cold_knap/"
