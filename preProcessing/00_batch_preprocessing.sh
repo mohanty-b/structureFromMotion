@@ -5,7 +5,7 @@ remove_broder_script_name=""
 hist_eq_script_name="enhance_input_image.py"
 add_padding_script_name="add_padding_to_image.py"
 
-dir_txt="D:/datasets/image_preprocessing/01_remove_border/penarth_head_to_cold_knap/penarth_head_to_cold_knap_1.txt"
+dir_txt="D:/datasets/image_preprocessing/01_remove_border/penarth_head_to_cold_knap/penarth_head_to_cold_knap_2.txt"
 
 original_data_prt_dir="D:/datasets/image_preprocessing/01_remove_border/penarth_head_to_cold_knap/"
 remove_border_prt_dir="D:/datasets/image_preprocessing/01_remove_border/penarth_head_to_cold_knap/"
@@ -88,8 +88,3 @@ for dir in $(cat $dir_txt); do
         bash "$scrpit_dir/04_add_padding.sh" "$hist_eq_file_path" "$add_padding_file_path" "$add_padding_dir" "$add_padding_script_name" "$scrpit_dir" "$hist_eq_prt_dir$dir/max_width_height.txt"
     done
 done
-
-
-# dir="1946_4654"
-# in_file="D:/datasets/image_preprocessing/01_remove_border/penarth_head_to_cold_knap/1946_4654/3000s/CPE_UK_1871_3003.tif"
-# 1944_4001
