@@ -4,24 +4,31 @@
 # description: script to process the cloud point using PDAL and generate DTM
 
 
+import os
+
 import pdal
 import json
 import subprocess
 
 
-project = "6946_OS69_341"
+project = "8101_JAS_part_1"
+run = "run_2"
 
 # # define the input cloud file path
-# in_cloud_file_path = r"D:\OpenDroneMap\\" + project + r"\\" + project + r"_odm_georeferenced_model_cc.laz"
+in_cloud_file_path = os.path.join(r"D:\OpenDroneMap", project, "dataset", run, "outputs", f"{project}_{run}_odm_georeferenced_model_cc.laz",)
 # # define the output cloud file path
-# out_cloud_file_path = r"D:\OpenDroneMap\\" + project + r"\\" + project + r"_odm_georeferenced_model_cc_filtered.laz"
-# out_dtm_file_path = r"D:\OpenDroneMap\\" + project + r"\\" + project + r"_odm_georeferenced_model_cc_filtered.tif"
-# out_filled_dtm_file_path = r"D:\OpenDroneMap\\" + project + r"\\" + project + r"_odm_georeferenced_model_cc_filtered_filled.tif"
+out_cloud_file_path = os.path.join(r"D:\OpenDroneMap", project, "dataset", run, "outputs", f"{project}_{run}_odm_georeferenced_model_cc_filtered.laz",)
+# # define the output DTM file path
+out_dtm_file_path = os.path.join(r"D:\OpenDroneMap", project, "dataset", run, "outputs", f"{project}_{run}_odm_georeferenced_model_cc_filtered.tif",)
+# # define the output filled DTM file path
+out_filled_dtm_file_path = os.path.join(r"D:\OpenDroneMap", project, "dataset", run, "outputs", f"{project}_{run}_odm_georeferenced_model_cc_filtered_filled.tif",)
 
-in_cloud_file_path = r"D:\OpenDroneMap\6946_OS69_341\dataset\run_1\outputs\6946_OS69_341_run_1_odm_georeferenced_model_cc.laz"
-out_cloud_file_path = r"D:\OpenDroneMap\6946_OS69_341\dataset\run_1\outputs\6946_OS69_341_run_1_odm_georeferenced_model_cc_filtered.laz"
-out_dtm_file_path = r"D:\OpenDroneMap\6946_OS69_341\dataset\run_1\outputs\6946_OS69_341_run_1_odm_georeferenced_model_cc_filtered.tif"
-out_filled_dtm_file_path = r"D:\OpenDroneMap\6946_OS69_341\dataset\run_1\outputs\6946_OS69_341_run_1_odm_georeferenced_model_cc_filtered_filled.tif"
+
+# check if the input cloud file exists
+if not os.path.exists(in_cloud_file_path):
+    raise FileNotFoundError(f"Input cloud file not found: {in_cloud_file_path}")
+
+
 
 def get_metadata(cloud_file_path):
     info_pipeline_json = {"pipeline": [cloud_file_path]}
@@ -58,10 +65,10 @@ def get_metadata(cloud_file_path):
 in_metadata = get_metadata(in_cloud_file_path)
 
 
-#  statistical outlier removal parameters - https://pdal.io/en/2.9.0/stages/filters.outlier.html#statistical-method
+# statistical outlier removal parameters - https://pdal.io/en/2.9.0/stages/filters.outlier.html#statistical-method
 statistical_outlier_mean_k = 12 # k nearest neighbors
 statistical_outlier_multiplier = 2.5 # mean distance multiplier
-#  radius outlier removal parameters - https://pdal.io/en/2.9.0/stages/filters.outlier.html#radius-method
+# radius outlier removal parameters - https://pdal.io/en/2.9.0/stages/filters.outlier.html#radius-method
 radius_outlier_radius = 2.0 # search radius
 radius_outlier_min_k = 4 # minimum number of neighbors
 # smrf parameters - https://pdal.io/en/2.9.0/stages/filters.smrf.html#filters-smrf

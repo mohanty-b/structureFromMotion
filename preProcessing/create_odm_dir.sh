@@ -5,7 +5,7 @@
 dir_txt="D:/datasets/image_preprocessing/01_remove_border/penarth_head_to_cold_knap/penarth_head_to_cold_knap_2.txt"
 
 add_padding_prt_dir="D:/datasets/image_preprocessing/04_add_padding/penarth_head_to_cold_knap/"
-odm_prt_dir="D:/OpenDroneMap/new_folder/"
+odm_prt_dir="D:/OpenDroneMap/"
 
 for dir in $(cat $dir_txt); do
     echo "Processing folder: $dir"
@@ -38,6 +38,7 @@ for dir in $(cat $dir_txt); do
             mkdir -p "$target"
         else
             mkdir -p "$(dirname "$target")"
+            echo "Copying $item to $target"
             cp -p "$item" "$target"
         fi
     done

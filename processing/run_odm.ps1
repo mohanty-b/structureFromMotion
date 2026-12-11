@@ -4,7 +4,7 @@
 # description: script to tun the ODM via docker
 
 # define the project name
-$Project = "6946_OS69_341"
+$Project = "8101_JAS_part_1"
 
 
 Write-Host "Starting ODM processing for project: $Project"
@@ -44,10 +44,14 @@ $TimeStamp = Get-Date -Format 'yyyyMMdd_HHmmss'
 $LogFile = "D:/OpenDroneMap/$Project/${Project}_${RunName}_log_$TimeStamp.log"
 
 #  define the variables
-$matcher_type = "bruteforce" # flann or bruteforce (better than FLANN but takes way more time)
-$feature_type = "sift" # dspsift or sift
+$matcher_type = "flann" # flann or bruteforce (better than FLANN but takes way more time)
+$feature_type = "sift" # akaze | dspsift | hahog | orb | sift
+                        # SIFT = Safest bet, performant and robust
+                        # AKAZE = Can sometimes deal with lower-resolution images better
+                        # HAHOG = Incredibly slow, can sometimes match more robust than SIFT
+                        # ORB = Can be significantly faster than others, limited to 15k features currently, can handle noisy data
 $feature_quality = "ultra" # ultra | high | medium | low | lowest
-$min_num_features = 90000
+$min_num_features = 100000
 $pc_quality = "ultra" # ultra | high | medium | low | lowest
 $pc_filter = 0 # no cleaning of cloud points - as doing later in pdal
 # $dem_gapfill_steps = 0
